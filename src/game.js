@@ -31,8 +31,8 @@ export function startGame(root, { onExit }) {
     </header>
     <div class="board" id="board">
       <div class="bar l">
-        <button class="ctl ctl-block" id="blk">${ico(I.blocks)}Go straight for 1 block</button>
-        <button class="ctl ctl-bit" id="bit">${ico(I.bit)}Go straight for a little bit</button>
+        <button class="ctl ctl-block" id="blk">${ico(I.blocks)}for 1 block</button>
+        <button class="ctl ctl-bit" id="bit">${ico(I.bit)}for a little bit</button>
       </div>
       <div class="bar r">
         <button class="ctl ctl-left" id="tl">${ico(I.left)}Turn Left</button>
@@ -244,7 +244,7 @@ export function startGame(root, { onExit }) {
   function showResults() {
     const v = shuffle([1, 2, 3, 4]);                       // points per symbol, secret until now
     const total = t => t.seq.reduce((a, k) => a + v[k], 0);
-    const order = [...teams].sort((a, b) => total(a) - total(b));   // reveal lowest first
+    const order = teams;                                  // same order as the header
     const top = Math.max(...teams.map(total));
     const seq = (t, show) => t.seq.map(k => show
       ? `<em style="color:${SYMBOLS[k].color}">${v[k]}</em>`
@@ -265,13 +265,16 @@ export function startGame(root, { onExit }) {
           SYMBOLS.forEach((_, k) => $('#v' + k, m.el).textContent = v[k]);
           nx.disabled = false; nx.textContent = 'Reveal scores'; step = 1;
         }, 1600);
-      } else if (step <= order.length) {
-        const t = order[step - 1], row = $('#r' + (step - 1), m.el);
-        $('.gl', row).innerHTML = seq(t, true);
-        $('.tot', row).textContent = total(t);
-        row.classList.add('show');
-        if (total(t) === top) { row.classList.add('win'); play('cheer'); } else play('pop');
-        if (++step > order.length) nx.textContent = 'Play again';
+      } else if (step === 1) {            // reveal every team at once
+        order.forEach((t, i) => {
+          const row = $('#r' + i, m.el);
+          $('.gl', row).innerHTML = seq(t, true);
+          $('.tot', row).textContent = total(t);
+          row.classList.add('show');
+          if (total(t) === top) row.classList.add('win');
+        });
+        play('pop'); setTimeout(() => play('cheer'), 300);
+        nx.textContent = 'Play again'; step = 2;
       } else { m.close(); onExit(); }
     };
   }

@@ -29,3 +29,8 @@ Tap a team's box in the header to see how many of each symbol it has collected.
 - `src/places.js` image discovery · `src/sound.js` SFX map · `src/icons.js` Phosphor icons + symbols
 - `src/clr.css` shared design system · `src/g5-u5.css` only what CLR lacks
 - `sfx/` the Cardbox v3 pack
+
+## Deploy (GitHub Pages)
+1. Push to `main`.
+2. In the repo: **Settings → Pages → Build and deployment → Source: GitHub Actions** (not "Deploy from a branch").
+3. Check the **Actions** tab: the "Deploy to GitHub Pages" run must be green. Add your images to `images/` before pushing so they are built in.

@@ -10,13 +10,13 @@
 /* ---- Settings ---- */
 .modes-panel { max-width: 400px; }
 .team-cars { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-content: start; justify-items: center; padding-top: 16px; }
-.place-grid { grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); }
+.place-grid { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); }
 .place-card { text-align: left; }
 .place-card:not(.selected) { opacity: 0.55; }
 .place-card .deck-card-title { font-size: 16px; line-height: 24px; text-transform: capitalize; }
 .place-card { position: relative; }
 .place-card .deck-dot { position: absolute; top: 12px; right: 12px; }
-.place-img { height: 112px; display: flex; align-items: center; justify-content: center; }
+.place-img { height: 72px; display: flex; align-items: center; justify-content: center; }
 .place-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
 /* ---- Game ---- */
